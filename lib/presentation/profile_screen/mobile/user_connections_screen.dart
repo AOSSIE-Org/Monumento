@@ -1,25 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:monumento/application/authentication/authentication_bloc.dart';
+import 'package:monumento/domain/entities/user_entity.dart';
 import 'package:monumento/presentation/profile_screen/mobile/followers_screen.dart';
 import 'package:monumento/presentation/profile_screen/mobile/following_screen.dart';
 import 'package:monumento/service_locator.dart';
 import 'package:monumento/utils/app_colors.dart';
 import 'package:monumento/utils/app_text_styles.dart';
 
-class UserConnectionsScreen extends StatefulWidget {
+class UserConnectionsScreen extends StatelessWidget {
   final int index;
-  const UserConnectionsScreen({super.key, required this.index});
+  final UserEntity? profile;
 
-  @override
-  State<UserConnectionsScreen> createState() => _UserConnectionsScreenState();
-}
+  const UserConnectionsScreen({super.key, required this.index, this.profile});
 
-class _UserConnectionsScreenState extends State<UserConnectionsScreen> {
   @override
   Widget build(BuildContext context) {
+    final viewedProfile = profile;
+    if (viewedProfile != null) {
+      return _buildConnections(context, viewedProfile);
+    }
+
+    return BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      bloc: locator<AuthenticationBloc>(),
+      builder: (context, state) =>
+          _buildConnections(context, (state as Authenticated).user),
+    );
+  }
+
+  Widget _buildConnections(BuildContext context, UserEntity user) {
     return DefaultTabController(
-        initialIndex: widget.index,
+        initialIndex: index,
         length: 2,
         child: Scaffold(
             appBar: AppBar(
@@ -33,16 +44,10 @@ class _UserConnectionsScreenState extends State<UserConnectionsScreen> {
                   color: AppColor.appBlack,
                 ),
               ),
-              title: BlocBuilder<AuthenticationBloc, AuthenticationState>(
-                bloc: locator<AuthenticationBloc>(),
-                builder: (context, state) {
-                  state as Authenticated;
-                  return Text(
-                    "@${state.user.username}",
-                    style: AppTextStyles.s18(
-                        color: AppColor.appBlack, fontType: FontType.BOLD),
-                  );
-                },
+              title: Text(
+                "@${user.username}",
+                style: AppTextStyles.s18(
+                    color: AppColor.appBlack, fontType: FontType.BOLD),
               ),
               bottom: const TabBar(
                   labelColor: AppColor.appBlack,
@@ -56,19 +61,15 @@ class _UserConnectionsScreenState extends State<UserConnectionsScreen> {
                     )
                   ]),
             ),
-            body: BlocBuilder<AuthenticationBloc, AuthenticationState>(
-              bloc: locator<AuthenticationBloc>(),
-              builder: (context, state) {
-                state as Authenticated;
-                return TabBarView(children: [
-                  FollowersScreen(
-                    followers: state.user.followers,
-                  ),
-                  FollowingScreen(
-                    following: state.user.following,
-                  )
-                ]);
-              },
-            )));
+            body: TabBarView(children: [
+              FollowersScreen(
+                key: ObjectKey(user.followers),
+                followers: user.followers,
+              ),
+              FollowingScreen(
+                key: ObjectKey(user.following),
+                following: user.following,
+              )
+            ])));
   }
 }

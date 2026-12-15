@@ -43,7 +43,10 @@ class _UserConnectionsTileState extends State<UserConnectionsTile> {
               trailing: BlocBuilder<AuthenticationBloc, AuthenticationState>(
                 bloc: locator<AuthenticationBloc>(),
                 builder: (context, state) {
-                  state as Authenticated;
+                  if (state is! Authenticated ||
+                      widget.user[i].uid == state.user.uid) {
+                    return const SizedBox.shrink();
+                  }
                   return CustomElevatedButton(
                     onPressed: () {
                       if (widget.user[i].followers.contains(state.user.uid)) {
