@@ -50,15 +50,19 @@ Our detailed step-by-step guide will help you get up and running:
 - [Mohammed Mohsin](https://github.com/mdmohsin7)
 - [Aya Nady](https://github.com/AyaNady17)
 
+## 🛠️ Development
+
+- If you fix a bug, want to implement a new feature, want to refactor the code etc., first open an issue describing it. A pull request will not be merged unless there is an issue for it.
+- To work on an issue, drop a comment on the issue thread. Title your pull request `Fixes #<issue number> <Relevant PR title>` and also include `Fixes #<issue number>` in its description.
+- Before creating a pull request, run `flutter format lib` to format your code.
+- Follow uniform design practices. The design language must be consistent throughout the app.
+- If the pull request is related to any front-end change, attach relevant screenshots in its description.
+
 ## 🙌 Contributing
 
 ⭐ Don't forget to star this repository if you find it useful! ⭐
 
-Thank you for considering contributing to this project! Contributions are highly appreciated and welcomed. To ensure a smooth collaboration, Refer to the [Contribution Guidelines](./Docs/contributing.md).
-
-We appreciate your contributions and look forward to working with you to make this project even better!
-
-By following these guidelines, we can maintain a productive and collaborative open-source environment. Thank you for your support!
+Please follow AOSSIE's [Contribution Guidelines](./Docs/contributing.md).
 
 ## FAQ
 - If you face any problems during setup or running the project, please refer to the FAQ.
