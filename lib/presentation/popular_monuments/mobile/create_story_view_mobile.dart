@@ -147,7 +147,7 @@ class _CreateStoryScreenState extends State<CreateStoryScreen> {
                         Icon(
                           Icons.image_outlined,
                           size: 64,
-                          color: AppColor.appLightGrey.withOpacity(0.5),
+                          color: AppColor.appLightGrey.withAlpha(128),
                         ),
                         const SizedBox(height: 16),
                         Text(
@@ -279,7 +279,7 @@ class _CreateStoryScreenState extends State<CreateStoryScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColor.appPrimary.withOpacity(0.1),
+                  color: AppColor.appPrimary.withAlpha(26),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: AppColor.appPrimary,
@@ -325,7 +325,7 @@ class _CreateStoryScreenState extends State<CreateStoryScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     disabledBackgroundColor:
-                        AppColor.appGreyAccent.withOpacity(0.5),
+                        AppColor.appGreyAccent.withAlpha(128),
                   ),
                   child: _isLoading
                       ? const SizedBox(

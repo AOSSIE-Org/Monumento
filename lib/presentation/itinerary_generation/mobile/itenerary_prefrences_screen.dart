@@ -296,7 +296,7 @@ class _ItineraryPreferencesScreenState extends State<ItineraryPreferencesScreen>
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha(13),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -312,7 +312,7 @@ class _ItineraryPreferencesScreenState extends State<ItineraryPreferencesScreen>
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withOpacity(0.1),
+                    color: AppTheme.primary.withAlpha(26),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(icon, color: AppTheme.primary, size: 24),
@@ -390,7 +390,7 @@ class _ItineraryPreferencesScreenState extends State<ItineraryPreferencesScreen>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.primary.withOpacity(0.1),
+                color: AppTheme.primary.withAlpha(26),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -407,9 +407,9 @@ class _ItineraryPreferencesScreenState extends State<ItineraryPreferencesScreen>
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: AppTheme.primary,
-            inactiveTrackColor: AppTheme.primary.withOpacity(0.2),
+            inactiveTrackColor: AppTheme.primary.withAlpha(51),
             thumbColor: AppTheme.primary,
-            overlayColor: AppTheme.primary.withOpacity(0.2),
+            overlayColor: AppTheme.primary.withAlpha(51),
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
             trackHeight: 6,
           ),

@@ -243,8 +243,8 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                   begin: Alignment.topCenter,
                   end: Alignment.center,
                   colors: [
-                    AppColor.appBlack.withOpacity(0.6),
-                    AppColor.appBlack.withOpacity(0.3),
+                    AppColor.appBlack.withAlpha(153),
+                    AppColor.appBlack.withAlpha(77),
                     Colors.transparent,
                   ],
                 ),
@@ -260,8 +260,8 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                     begin: Alignment.bottomCenter,
                     end: Alignment.center,
                     colors: [
-                      AppColor.appBlack.withOpacity(0.8),
-                      AppColor.appBlack.withOpacity(0.4),
+                      AppColor.appBlack.withAlpha(204),
+                      AppColor.appBlack.withAlpha(102),
                       Colors.transparent,
                     ],
                   ),
@@ -291,7 +291,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                               value: _progressController.value,
                               minHeight: 2,
                               backgroundColor:
-                                  AppColor.appWhite.withOpacity(0.3),
+                                  AppColor.appWhite.withAlpha(77),
                               valueColor: const AlwaysStoppedAnimation<Color>(
                                 AppColor.appPrimary,
                               ),
@@ -351,7 +351,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                                             size: 11,
                                             isBody: true,
                                             color: AppColor.appWhite
-                                                .withOpacity(0.7),
+                                                .withAlpha(179),
                                           ),
                                         ),
                                       ],
@@ -382,7 +382,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                                     : Icon(
                                         Icons.delete_outline,
                                         color: AppColor.appWarningRed
-                                            .withOpacity(0.8),
+                                            .withAlpha(204),
                                         size: 24,
                                       ),
                               ),
@@ -395,7 +395,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                               padding: const EdgeInsets.all(4),
                               child: Icon(
                                 Icons.close,
-                                color: AppColor.appWhite.withOpacity(0.8),
+                                color: AppColor.appWhite.withAlpha(204),
                                 size: 24,
                               ),
                             ),
@@ -437,7 +437,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                           children: [
                             Icon(
                               Icons.visibility,
-                              color: AppColor.appWhite.withOpacity(0.8),
+                              color: AppColor.appWhite.withAlpha(204),
                               size: 16,
                             ),
                             const SizedBox(width: 6),
@@ -447,7 +447,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                                 fontType: FontType.REGULAR,
                                 size: 12,
                                 isBody: true,
-                                color: AppColor.appWhite.withOpacity(0.8),
+                                color: AppColor.appWhite.withAlpha(204),
                               ),
                             ),
                           ],
@@ -471,10 +471,10 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColor.appBlack.withOpacity(0.5),
+                      color: AppColor.appBlack.withAlpha(128),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppColor.appWhite.withOpacity(0.2),
+                        color: AppColor.appWhite.withAlpha(51),
                       ),
                     ),
                     child: Row(
@@ -482,7 +482,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                       children: [
                         Icon(
                           Icons.visibility,
-                          color: AppColor.appWhite.withOpacity(0.9),
+                          color: AppColor.appWhite.withAlpha(230),
                           size: 16,
                         ),
                         const SizedBox(width: 6),
@@ -516,7 +516,7 @@ class _StoryFullViewScreenState extends State<StoryFullViewScreen>
                       fontType: FontType.REGULAR,
                       size: 12,
                       isBody: true,
-                      color: AppColor.appWhite.withOpacity(0.5),
+                      color: AppColor.appWhite.withAlpha(128),
                     ),
                   ),
                 ),

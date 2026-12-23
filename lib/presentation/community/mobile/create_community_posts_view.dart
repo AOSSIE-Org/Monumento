@@ -197,7 +197,7 @@ class _CreateCommunityPostViewState extends State<CreateCommunityPostView> {
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.7),
+                              color: Colors.black.withAlpha(179),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(

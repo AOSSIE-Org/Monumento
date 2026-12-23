@@ -173,7 +173,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
                 Text(
                   widget.monument.name,
                   style: AppTextStyles.s12(
-                    color: AppColor.appBlack.withOpacity(0.6),
+                    color: AppColor.appBlack.withAlpha(153),
                     fontType: FontType.REGULAR,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -204,7 +204,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
         gradient: LinearGradient(
           colors: [
             AppColor.appPrimary,
-            AppColor.appPrimary.withOpacity(0.7),
+            AppColor.appPrimary.withAlpha(179),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -212,7 +212,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: AppColor.appPrimary.withOpacity(0.3),
+            color: AppColor.appPrimary.withAlpha(77),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -230,10 +230,10 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColor.appPrimary.withOpacity(0.05),
+        color: AppColor.appPrimary.withAlpha(13),
         border: Border(
           bottom: BorderSide(
-            color: AppColor.appBlack.withOpacity(0.1),
+            color: AppColor.appBlack.withAlpha(26),
             width: 0.5,
           ),
         ),
@@ -346,20 +346,20 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
                   color: message.isUser
                       ? AppColor.appPrimary
                       : message.isError
-                          ? Colors.red.withOpacity(0.1)
+                          ? Colors.red.withAlpha(26)
                           : AppColor.appWhite,
                   borderRadius: _getBubbleBorderRadius(message),
                   border: message.isUser
                       ? null
                       : Border.all(
                           color: message.isError
-                              ? Colors.red.withOpacity(0.3)
-                              : AppColor.appBlack.withOpacity(0.1),
+                              ? Colors.red.withAlpha(77)
+                              : AppColor.appBlack.withAlpha(26),
                           width: 1,
                         ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColor.appBlack.withOpacity(0.05),
+                      color: AppColor.appBlack.withAlpha(13),
                       blurRadius: 4,
                       offset: const Offset(0, 1),
                     ),
@@ -415,10 +415,10 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
       height: 28,
       decoration: BoxDecoration(
         color: message.isUser
-            ? AppColor.appSecondary.withOpacity(0.1)
+            ? AppColor.appSecondary.withAlpha(26)
             : message.isError
-                ? Colors.red.withOpacity(0.1)
-                : AppColor.appPrimary.withOpacity(0.1),
+                ? Colors.red.withAlpha(26)
+                : AppColor.appPrimary.withAlpha(26),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Icon(
@@ -461,11 +461,11 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
                 bottomRight: Radius.circular(18),
               ),
               border: Border.all(
-                color: AppColor.appBlack.withOpacity(0.1),
+                color: AppColor.appBlack.withAlpha(26),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColor.appBlack.withOpacity(0.05),
+                  color: AppColor.appBlack.withAlpha(13),
                   blurRadius: 4,
                   offset: const Offset(0, 1),
                 ),
@@ -489,7 +489,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
                           width: 6,
                           height: 6,
                           decoration: BoxDecoration(
-                            color: AppColor.appPrimary.withOpacity(0.6),
+                            color: AppColor.appPrimary.withAlpha(153),
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -517,13 +517,13 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
         color: AppColor.appWhite,
         border: Border(
           top: BorderSide(
-            color: AppColor.appBlack.withOpacity(0.1),
+            color: AppColor.appBlack.withAlpha(26),
             width: 0.5,
           ),
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColor.appBlack.withOpacity(0.05),
+            color: AppColor.appBlack.withAlpha(13),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
@@ -541,19 +541,19 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
                 decoration: InputDecoration(
                   hintText: "Ask about visiting hours, history, tips...",
                   hintStyle: AppTextStyles.s14(
-                    color: AppColor.appBlack.withOpacity(0.5),
+                    color: AppColor.appBlack.withAlpha(128),
                     fontType: FontType.REGULAR,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24),
                     borderSide: BorderSide(
-                      color: AppColor.appBlack.withOpacity(0.2),
+                      color: AppColor.appBlack.withAlpha(51),
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24),
                     borderSide: BorderSide(
-                      color: AppColor.appBlack.withOpacity(0.2),
+                      color: AppColor.appBlack.withAlpha(51),
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
@@ -591,7 +591,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
               gradient: LinearGradient(
                 colors: [
                   AppColor.appPrimary,
-                  AppColor.appPrimary.withOpacity(0.8),
+                  AppColor.appPrimary.withAlpha(204),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -599,7 +599,7 @@ class _AiChatViewMobileState extends State<AiChatViewMobile>
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColor.appPrimary.withOpacity(0.3),
+                  color: AppColor.appPrimary.withAlpha(77),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
