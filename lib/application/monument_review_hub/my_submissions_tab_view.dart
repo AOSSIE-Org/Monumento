@@ -270,7 +270,7 @@ class SubmissionCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: _getVoteColor(
                             monument.upVotingPoints - monument.downVotingPoints)
-                        .withOpacity(0.1),
+                        .withAlpha(26),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Column(
@@ -334,9 +334,9 @@ class SubmissionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withAlpha(26),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withAlpha(77)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

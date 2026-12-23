@@ -118,7 +118,7 @@ class _ReviewHubScreenState extends State<ReviewHubScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColor.appPrimary.withOpacity(0.2),
+              color: AppColor.appPrimary.withAlpha(51),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
@@ -175,7 +175,7 @@ class _ReviewHubScreenState extends State<ReviewHubScreen>
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha(13),
             offset: const Offset(0, 2),
             blurRadius: 8,
           ),
@@ -252,7 +252,7 @@ class _ReviewHubScreenState extends State<ReviewHubScreen>
                 Icon(
                   Icons.check_circle_outline,
                   size: 80,
-                  color: AppColor.appPrimary.withOpacity(0.5),
+                  color: AppColor.appPrimary.withAlpha(128),
                 ),
                 const SizedBox(height: 16),
                 const Text(
@@ -324,7 +324,7 @@ class UserStatsCard extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             AppColor.appSecondary,
-            AppColor.appSecondary.withOpacity(0.8),
+            AppColor.appSecondary.withAlpha(204),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -332,7 +332,7 @@ class UserStatsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: AppColor.appSecondary.withOpacity(0.3),
+            color: AppColor.appSecondary.withAlpha(77),
             offset: const Offset(0, 4),
             blurRadius: 12,
           ),
@@ -379,7 +379,7 @@ class UserStatsCard extends StatelessWidget {
               Container(
                 width: 1,
                 height: 40,
-                color: AppColor.appWhite.withOpacity(0.3),
+                color: AppColor.appWhite.withAlpha(77),
               ),
               _buildStatItem(
                 icon: Icons.upload,
@@ -389,7 +389,7 @@ class UserStatsCard extends StatelessWidget {
               Container(
                 width: 1,
                 height: 40,
-                color: AppColor.appWhite.withOpacity(0.3),
+                color: AppColor.appWhite.withAlpha(77),
               ),
               _buildStatItem(
                 icon: Icons.rate_review,
@@ -404,7 +404,7 @@ class UserStatsCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               child: LinearProgressIndicator(
                 value: user.contributionPoints / 100,
-                backgroundColor: AppColor.appWhite.withOpacity(0.2),
+                backgroundColor: AppColor.appWhite.withAlpha(51),
                 valueColor: const AlwaysStoppedAnimation<Color>(
                   AppColor.appPrimary,
                 ),
@@ -415,7 +415,7 @@ class UserStatsCard extends StatelessWidget {
             Text(
               '${100 - user.contributionPoints} points to Trusted User',
               style: TextStyle(
-                color: AppColor.appWhite.withOpacity(0.8),
+                color: AppColor.appWhite.withAlpha(204),
                 fontSize: 12,
               ),
             ),
@@ -445,7 +445,7 @@ class UserStatsCard extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            color: AppColor.appWhite.withOpacity(0.8),
+            color: AppColor.appWhite.withAlpha(204),
             fontSize: 12,
           ),
         ),

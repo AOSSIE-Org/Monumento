@@ -41,7 +41,7 @@ class _StoriesSectionState extends State<StoriesSection> {
         color: AppColor.appWhite,
         border: Border(
           bottom: BorderSide(
-            color: AppColor.appGreyAccent.withOpacity(0.3),
+            color: AppColor.appGreyAccent.withAlpha(77),
             width: 0.5,
           ),
         ),
@@ -86,12 +86,12 @@ class _StoriesSectionState extends State<StoriesSection> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    AppColor.appPrimary.withOpacity(0.15),
-                    AppColor.appPrimary.withOpacity(0.05),
+                    AppColor.appPrimary.withAlpha(38),
+                    AppColor.appPrimary.withAlpha(13),
                   ],
                 ),
                 border: Border.all(
-                  color: AppColor.appPrimary.withOpacity(0.3),
+                  color: AppColor.appPrimary.withAlpha(77),
                   width: 1.5,
                 ),
               ),
@@ -165,13 +165,13 @@ class _StoriesSectionState extends State<StoriesSection> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: hasViewed
-                          ? AppColor.appLightGrey.withOpacity(0.4)
+                          ? AppColor.appLightGrey.withAlpha(102)
                           : AppColor.appPrimary,
                       width: hasViewed ? 1 : 2.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColor.appBlack.withOpacity(0.08),
+                        color: AppColor.appBlack.withAlpha(20),
                         blurRadius: 4,
                         offset: const Offset(0, 2),
                       ),
@@ -217,7 +217,7 @@ class _StoriesSectionState extends State<StoriesSection> {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(15),
-                        color: AppColor.appBlack.withOpacity(0.25),
+                        color: AppColor.appBlack.withAlpha(64),
                       ),
                     ),
                   ),
@@ -238,7 +238,7 @@ class _StoriesSectionState extends State<StoriesSection> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColor.appBlack.withOpacity(0.15),
+                            color: AppColor.appBlack.withAlpha(38),
                             blurRadius: 4,
                           ),
                         ],
@@ -270,10 +270,10 @@ class _StoriesSectionState extends State<StoriesSection> {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColor.appBlack.withOpacity(0.6),
+                      color: AppColor.appBlack.withAlpha(153),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: AppColor.appWhite.withOpacity(0.3),
+                        color: AppColor.appWhite.withAlpha(77),
                         width: 0.5,
                       ),
                     ),

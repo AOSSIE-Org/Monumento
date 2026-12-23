@@ -30,7 +30,7 @@ class MonumentDetailsCard extends StatelessWidget {
                 image: imageProvider,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  Colors.black.withOpacity(0.4),
+                  Colors.black.withAlpha(102),
                   BlendMode.srcOver,
                 ),
               ),

@@ -121,7 +121,7 @@ class _CommunityMembersTabState extends State<CommunityMembersTab> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha(13),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -175,7 +175,7 @@ class _CommunityMembersTabState extends State<CommunityMembersTab> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColor.appPrimary.withOpacity(0.1),
+                          color: AppColor.appPrimary.withAlpha(26),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(

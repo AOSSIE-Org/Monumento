@@ -121,10 +121,10 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
                           shape: BoxShape.circle,
                           gradient: SweepGradient(
                             colors: [
-                              Colors.blue[400]!.withOpacity(0.1),
+                              Colors.blue[400]!.withAlpha(26),
                               Colors.blue[600]!,
                               Colors.purple[400]!,
-                              Colors.blue[400]!.withOpacity(0.1),
+                              Colors.blue[400]!.withAlpha(26),
                             ],
                           ),
                         ),
@@ -190,7 +190,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black.withAlpha(20),
                   blurRadius: 20,
                   offset: const Offset(0, 4),
                 ),
@@ -414,13 +414,13 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
               Row(
                 children: [
                   Icon(Icons.location_on_rounded,
-                      color: Colors.white.withOpacity(0.8), size: 16),
+                      color: Colors.white.withAlpha(204), size: 16),
                   const SizedBox(width: 4),
                   Flexible(
                     child: Text(
                       widget.preferences.location,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white.withAlpha(230),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -429,12 +429,12 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
                   ),
                   const SizedBox(width: 16),
                   Icon(Icons.calendar_today_rounded,
-                      color: Colors.white.withOpacity(0.8), size: 16),
+                      color: Colors.white.withAlpha(204), size: 16),
                   const SizedBox(width: 4),
                   Text(
                     '${widget.preferences.duration} days',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withAlpha(230),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
@@ -457,7 +457,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withAlpha(15),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -541,7 +541,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withAlpha(15),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -552,7 +552,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withAlpha(26),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -611,7 +611,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withAlpha(15),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -892,7 +892,7 @@ class _ItineraryGenerationScreenState extends State<ItineraryGenerationScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withAlpha(26),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
