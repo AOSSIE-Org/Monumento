@@ -18,8 +18,25 @@ class UserConnectionsTile extends StatefulWidget {
 }
 
 class _UserConnectionsTileState extends State<UserConnectionsTile> {
+  final _followStatuses = <(String, String), bool>{};
+
   @override
   Widget build(BuildContext context) {
+    return BlocListener<FollowBloc, FollowState>(
+      bloc: locator<FollowBloc>(),
+      listener: (context, state) {
+        final auth = locator<AuthenticationBloc>().state;
+        if (state is FollowStatusRetrieved && auth is Authenticated) {
+          setState(() {
+            _followStatuses[(auth.user.uid, state.targetUid)] = state.following;
+          });
+        }
+      },
+      child: _buildList(),
+    );
+  }
+
+  Widget _buildList() {
     return ListView.builder(
       itemCount: widget.user.length,
       itemBuilder: (context, i) {
@@ -47,25 +64,27 @@ class _UserConnectionsTileState extends State<UserConnectionsTile> {
                       widget.user[i].uid == state.user.uid) {
                     return const SizedBox.shrink();
                   }
+                  final target = widget.user[i];
+                  final isFollowing =
+                      _followStatuses[(state.user.uid, target.uid)] ??
+                          target.followers.contains(state.user.uid);
                   return CustomElevatedButton(
                     onPressed: () {
-                      if (widget.user[i].followers.contains(state.user.uid)) {
+                      if (isFollowing) {
                         locator<FollowBloc>().add(
                           UnfollowUser(
-                            targetUser: widget.user[i],
+                            targetUser: target,
                           ),
                         );
                       } else {
                         locator<FollowBloc>().add(
                           FollowUser(
-                            targetUser: widget.user[i],
+                            targetUser: target,
                           ),
                         );
                       }
                     },
-                    text: widget.user[i].followers.contains(state.user.uid)
-                        ? 'Following'
-                        : ' Follow ',
+                    text: isFollowing ? 'Following' : ' Follow ',
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),

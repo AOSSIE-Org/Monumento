@@ -10,12 +10,16 @@ final class FollowInitial extends FollowState {
 }
 
 final class FollowStatusRetrieved extends FollowState {
+  final String targetUid;
   final bool following;
 
-  const FollowStatusRetrieved({required this.following});
+  const FollowStatusRetrieved({
+    required this.targetUid,
+    required this.following,
+  });
 
   @override
-  List<Object> get props => [following];
+  List<Object> get props => [targetUid, following];
 }
 
 final class FollowStateError extends FollowState {

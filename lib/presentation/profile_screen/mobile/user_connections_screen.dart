@@ -63,11 +63,11 @@ class UserConnectionsScreen extends StatelessWidget {
             ),
             body: TabBarView(children: [
               FollowersScreen(
-                key: ObjectKey(user.followers),
+                key: ValueKey(('followers', user.followers)),
                 followers: user.followers,
               ),
               FollowingScreen(
-                key: ObjectKey(user.following),
+                key: ValueKey(('following', user.following)),
                 following: user.following,
               )
             ])));
