@@ -25,10 +25,9 @@ class _UserConnectionsTileState extends State<UserConnectionsTile> {
     return BlocListener<FollowBloc, FollowState>(
       bloc: locator<FollowBloc>(),
       listener: (context, state) {
-        final auth = locator<AuthenticationBloc>().state;
-        if (state is FollowStatusRetrieved && auth is Authenticated) {
+        if (state is FollowStatusRetrieved) {
           setState(() {
-            _followStatuses[(auth.user.uid, state.targetUid)] = state.following;
+            _followStatuses[(state.viewerUid, state.targetUid)] = state.following;
           });
         }
       },

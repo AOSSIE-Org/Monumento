@@ -48,11 +48,12 @@ class FollowBloc extends Bloc<FollowEvent, FollowState> {
       GetFollowStatus event, Emitter<FollowState> emit) async {
     try {
       emit(LoadingFollowState());
-      bool following =
+      final status =
           await _socialRepository.getFollowStatus(targetUser: event.targetUser);
       emit(FollowStatusRetrieved(
+        viewerUid: status.viewerUid,
         targetUid: event.targetUser.uid,
-        following: following,
+        following: status.following,
       ));
     } catch (e) {
       log('${e.toString()} status');

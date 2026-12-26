@@ -61,7 +61,8 @@ abstract interface class SocialRepository {
 
   Future<void> unfollowUser({required UserEntity targetUser});
 
-  Future<bool> getFollowStatus({required UserEntity targetUser});
+  Future<({String viewerUid, bool following})> getFollowStatus(
+      {required UserEntity targetUser});
 
   Future<List<PostModel>> getInitialUserPosts({required String uid});
 
