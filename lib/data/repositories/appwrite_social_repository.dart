@@ -488,7 +488,8 @@ class AppwriteSocialRepository implements SocialRepository {
   }
 
   @override
-  Future<bool> getFollowStatus({required UserEntity targetUser}) async {
+  Future<({String viewerUid, bool following})> getFollowStatus(
+      {required UserEntity targetUser}) async {
     var (userLoggedIn, user) = await authenticationRepository.getUser();
     if (!userLoggedIn) {
       throw Exception("User not logged in");
@@ -512,8 +513,11 @@ class AppwriteSocialRepository implements SocialRepository {
       List<String> currentFollowing =
           List<String>.from(currentDoc.data['following'] ?? []);
 
-      return targetFollowers.contains(user.uid) &&
-          currentFollowing.contains(targetUser.uid);
+      return (
+        viewerUid: user.uid,
+        following: targetFollowers.contains(user.uid) &&
+            currentFollowing.contains(targetUser.uid),
+      );
     } catch (e) {
       log("Error checking follow status: $e", stackTrace: StackTrace.current);
       throw Exception("Failed to check follow status: $e");

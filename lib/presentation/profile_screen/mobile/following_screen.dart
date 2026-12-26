@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:monumento/application/profile/follow/follow_bloc.dart';
 import 'package:monumento/domain/entities/user_entity.dart';
+import 'package:monumento/domain/repositories/social_repository.dart';
 import 'package:monumento/presentation/profile_screen/mobile/widgets/user_connections_tile.dart';
 import 'package:monumento/service_locator.dart';
 import 'package:monumento/utils/app_colors.dart';
@@ -15,10 +16,19 @@ class FollowingScreen extends StatefulWidget {
 }
 
 class _FollowingScreenState extends State<FollowingScreen> {
+  late final FollowBloc _followBloc;
+
   @override
   void initState() {
-    locator<FollowBloc>().add(LoadUser(following: widget.following));
     super.initState();
+    _followBloc = FollowBloc(locator<SocialRepository>())
+      ..add(LoadUser(following: widget.following));
+  }
+
+  @override
+  void dispose() {
+    _followBloc.close();
+    super.dispose();
   }
 
   @override
@@ -27,7 +37,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
 
     return Scaffold(
       body: BlocBuilder<FollowBloc, FollowState>(
-        bloc: locator<FollowBloc>(),
+        bloc: _followBloc,
         builder: (context, state) {
           if (state is LoadingFollowUserListState) {
             return const Center(
