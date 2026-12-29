@@ -113,7 +113,8 @@ void main() {
     );
     locator.registerSingleton<DiscoverProfileBloc>(_StubDiscoverProfileBloc());
     locator.registerSingleton<FollowBloc>(FollowBloc(_FakeSocialRepo()));
-    locator.registerSingleton<PopularMonumentsBloc>(_StubPopularMonumentsBloc());
+    locator
+        .registerSingleton<PopularMonumentsBloc>(_StubPopularMonumentsBloc());
   });
 
   tearDown(() async {
@@ -151,7 +152,8 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(_wrapForMobileTest(const ResetPasswordViewMobile()));
+    await tester
+        .pumpWidget(_wrapForMobileTest(const ResetPasswordViewMobile()));
     await tester.pump();
 
     expect(tester.takeException(), isNull);
@@ -220,25 +222,27 @@ void main() {
 
     await tester.pumpWidget(
       _wrapForMobileTest(
-        Scaffold(
-          body: Column(
-            children: [
-              DiscoverSectionHeaderWidget(
-                title: 'Popular Monuments Around The World',
-                onSeeAllTap: () {},
-              ),
-              GenericGridSection<MonumentEntity>(
-                items: const [monument],
-                itemWidth: 68.w,
-                itemHeight: 112.h,
-                itemBuilder: (item) => GenericGridItemWidget<MonumentEntity>(
-                  item: item,
-                  getTitle: (m) => m.name,
-                  getImage: (m) => m.imageUrl,
-                  onTapBuilder: (_) => () {},
+        Builder(
+          builder: (context) => Scaffold(
+            body: Column(
+              children: [
+                DiscoverSectionHeaderWidget(
+                  title: 'Popular Monuments Around The World',
+                  onSeeAllTap: () {},
                 ),
-              ),
-            ],
+                GenericGridSection<MonumentEntity>(
+                  items: const [monument],
+                  itemWidth: 68.w,
+                  itemHeight: 112.h,
+                  itemBuilder: (item) => GenericGridItemWidget<MonumentEntity>(
+                    item: item,
+                    getTitle: (m) => m.name,
+                    getImage: (m) => m.imageUrl,
+                    onTapBuilder: (_) => () {},
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
