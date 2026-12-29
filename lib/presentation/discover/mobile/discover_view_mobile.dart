@@ -129,8 +129,8 @@ class _DiscoverViewMobileState extends State<DiscoverViewMobile> {
                   const SizedBox(height: 12),
                   GenericGridSection<ItineraryEntity>(
                     items: _getDummyItineraries(),
-                    itemWidth: 60.w,
-                    itemHeight: 100.h,
+                    itemWidth: 68.w,
+                    itemHeight: 112.h,
                     itemBuilder: (item) =>
                         GenericGridItemWidget<ItineraryEntity>(
                       item: item,
@@ -168,8 +168,8 @@ class _DiscoverViewMobileState extends State<DiscoverViewMobile> {
                       final communities = snapshot.data!;
                       return GenericGridSection<CommunityEntity>(
                         items: communities,
-                        itemWidth: 60.w,
-                        itemHeight: 100.h,
+                        itemWidth: 68.w,
+                        itemHeight: 112.h,
                         itemBuilder: (item) =>
                             GenericGridItemWidget<CommunityEntity>(
                           item: item,

@@ -29,8 +29,8 @@ class PopularMonumentsSectionBodyBlocBuilder extends StatelessWidget {
         } else if (state is PopularMonumentsRetrieved) {
           return GenericGridSection(
             items: state.popularMonuments,
-            itemWidth: 60.w,
-            itemHeight: 100.h,
+            itemWidth: 68.w,
+            itemHeight: 112.h,
             itemBuilder: (monument) => GenericGridItemWidget(
               onTapBuilder: (monument) => () async {
                 await Navigator.push(

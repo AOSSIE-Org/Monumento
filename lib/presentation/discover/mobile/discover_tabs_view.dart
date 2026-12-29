@@ -18,24 +18,36 @@ class _DiscoverTabsViewState extends State<DiscoverTabsView> {
   Widget build(BuildContext context) {
     bool isAccountOwner = false;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Text(
-          'Posts',
-          style: AppTextStyles.s16(
-            color: AppColor.appSecondary,
-            fontType: FontType.MEDIUM,
-            isDesktop: true,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Flexible(
+            child: Text(
+              'Posts',
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.s16(
+                color: AppColor.appSecondary,
+                fontType: FontType.MEDIUM,
+                isDesktop: true,
+              ),
+            ),
           ),
-        ),
-        const SizedBox(
-          width: 16,
-        ),
-        SizedBox(
-          width: 120,
-          child: FollowButton(isAccountOwner: isAccountOwner, targetUser: widget.user))
-      ],
+          const SizedBox(
+            width: 16,
+          ),
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 140),
+              child: FollowButton(
+                isAccountOwner: isAccountOwner,
+                targetUser: widget.user,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

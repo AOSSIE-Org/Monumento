@@ -58,25 +58,26 @@ class _SignUpViewMobileState extends State<SignUpViewMobile> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColor.appBackground,
-      body: Form(
-        key: formKey,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                render == false
-                    ? Assets.logoAuth.image(width: 136, height: 105)
-                    : Assets.desktop.logoDesktop.svg(width: 161, height: 25),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 32, vertical: 50),
-                  width: 380,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  render == false
+                      ? Assets.logoAuth.image(width: 136, height: 105)
+                      : Assets.desktop.logoDesktop.svg(width: 161, height: 25),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 380),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 32, vertical: 32),
                   child: BlocListener<LoginRegisterBloc, LoginRegisterState>(
                     bloc: locator<LoginRegisterBloc>(),
                     listener: (context, state) {
@@ -260,8 +261,9 @@ class _SignUpViewMobileState extends State<SignUpViewMobile> {
                                 const SizedBox(
                                   height: 10,
                                 ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+                                Wrap(
+                                  alignment: WrapAlignment.center,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     Text(
                                       'Already have an account?',
@@ -295,6 +297,7 @@ class _SignUpViewMobileState extends State<SignUpViewMobile> {
                         );
                       },
                     ),
+                    ),
                   ),
                 ),
               ],
@@ -302,6 +305,7 @@ class _SignUpViewMobileState extends State<SignUpViewMobile> {
           ),
         ),
       ),
+    ),
     );
   }
 }

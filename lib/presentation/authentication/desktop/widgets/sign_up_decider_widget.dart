@@ -71,8 +71,9 @@ class _SignUpDeciderWidgetState extends State<SignUpDeciderWidget> {
         const SizedBox(
           height: 22,
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
               'Have an account?',

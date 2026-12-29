@@ -121,17 +121,21 @@ class CustomElevatedButton extends StatelessWidget {
             )
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 leading!,
                 SizedBox(
                   width: 10.w,
                 ),
-                Text(
-                  text,
-                  style: AppTextStyles.s14(
-                    color: AppColor.appSecondary,
-                    fontType: FontType.MEDIUM,
-                    isDesktop: isDesktop,
+                Flexible(
+                  child: Text(
+                    text,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.s14(
+                      color: AppColor.appSecondary,
+                      fontType: FontType.MEDIUM,
+                      isDesktop: isDesktop,
+                    ),
                   ),
                 ),
               ],

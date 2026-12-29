@@ -45,22 +45,24 @@ class _OnboardingViewMobileState extends State<OnboardingViewMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       backgroundColor: AppColor.appBackground,
-      body: Form(
-        child: SizedBox(
-          width: double.infinity,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Spacer(),
-              Assets.desktop.logoDesktop.svg(width: 220),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 32, vertical: 80),
-                width: 380,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Form(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Assets.desktop.logoDesktop.svg(width: 220),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 380),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 32, vertical: 40),
                 child: BlocBuilder<LoginRegisterBloc, LoginRegisterState>(
                   bloc: locator<LoginRegisterBloc>(),
                   builder: (context, state) {
@@ -138,11 +140,13 @@ class _OnboardingViewMobileState extends State<OnboardingViewMobile> {
                   },
                 ),
               ),
-              const Spacer(),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
+    ),
     );
   }
 }
