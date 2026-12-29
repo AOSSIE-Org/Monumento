@@ -38,29 +38,33 @@ class _LoginViewMobileState extends State<LoginViewMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: true,
         backgroundColor: AppColor.appBackground,
-        body: Center(
-          child: SizedBox(
-            width: 411,
-            child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Assets.logoAuth.image(
-                    height: 105,
-                    width: 136,
-                  ),
-                  const SizedBox(
-                    width: 390,
-                    height: 40,
-                  ),
-                  Form(
-                    key: formKey,
-                    child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 32),
-                        width: 380,
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 411),
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Assets.logoAuth.image(
+                        height: 105,
+                        width: 136,
+                      ),
+                      const SizedBox(
+                        height: 40,
+                      ),
+                      Form(
+                        key: formKey,
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 380),
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 32),
                         child:
                             BlocListener<LoginRegisterBloc, LoginRegisterState>(
                           bloc: locator<LoginRegisterBloc>(),
@@ -232,8 +236,10 @@ class _LoginViewMobileState extends State<LoginViewMobile> {
                                             }
                                           },
                                           text: 'Login')),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                                  Wrap(
+                                    alignment: WrapAlignment.center,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
                                     children: [
                                       Text(
                                         'Don\'t have an account?',
@@ -268,8 +274,11 @@ class _LoginViewMobileState extends State<LoginViewMobile> {
                         ),
                       ),
                     ),
-                  )
-                ]),
+                  ),
+                ),
+              ]),
+              ),
+            ),
           ),
         ));
   }

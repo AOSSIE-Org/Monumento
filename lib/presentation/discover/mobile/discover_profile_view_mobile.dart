@@ -65,7 +65,6 @@ class _DiscoverProfileViewMobileState extends State<DiscoverProfileViewMobile>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             CircleAvatar(
                                 radius: 40,
@@ -73,99 +72,131 @@ class _DiscoverProfileViewMobileState extends State<DiscoverProfileViewMobile>
                                   widget.user.profilePictureUrl ??
                                       defaultProfilePicture,
                                 )),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    _tabController.animateTo(0);
-                                  },
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        widget.user.posts.length.toString(),
-                                        style: AppTextStyles.s18(
-                                          color: AppColor.appBlack,
-                                          fontType: FontType.SEMI_BOLD,
-                                        ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        _tabController.animateTo(0);
+                                      },
+                                      child: Column(
+                                        children: [
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Text(
+                                              widget.user.posts.length
+                                                  .toString(),
+                                              style: AppTextStyles.s18(
+                                                color: AppColor.appBlack,
+                                                fontType: FontType.SEMI_BOLD,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 10,
+                                          ),
+                                          Text(
+                                            "Posts",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTextStyles.s12(
+                                              color: AppColor.appGrey,
+                                              fontType: FontType.MEDIUM,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("Posts",
-                                          style: AppTextStyles.s12(
-                                            color: AppColor.appGrey,
-                                            fontType: FontType.MEDIUM,
-                                          )),
-                                    ],
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 20),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              const UserConnectionsScreen(
-                                                index: 0,
-                                              )),
-                                    );
-                                  },
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        widget.user.followers.length.toString(),
-                                        style: AppTextStyles.s18(
-                                          color: AppColor.appBlack,
-                                          fontType: FontType.SEMI_BOLD,
-                                        ),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const UserConnectionsScreen(
+                                                    index: 0,
+                                                  )),
+                                        );
+                                      },
+                                      child: Column(
+                                        children: [
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Text(
+                                              widget.user.followers.length
+                                                  .toString(),
+                                              style: AppTextStyles.s18(
+                                                color: AppColor.appBlack,
+                                                fontType: FontType.SEMI_BOLD,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 10,
+                                          ),
+                                          Text(
+                                            "Followers",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTextStyles.s12(
+                                              color: AppColor.appGrey,
+                                              fontType: FontType.MEDIUM,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("Followers",
-                                          style: AppTextStyles.s12(
-                                            color: AppColor.appGrey,
-                                            fontType: FontType.MEDIUM,
-                                          )),
-                                    ],
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 20),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) =>
-                                              const UserConnectionsScreen(
-                                                index: 1,
-                                              )),
-                                    );
-                                  },
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        widget.user.following.length.toString(),
-                                        style: AppTextStyles.s18(
-                                          color: AppColor.appBlack,
-                                          fontType: FontType.SEMI_BOLD,
-                                        ),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const UserConnectionsScreen(
+                                                    index: 1,
+                                                  )),
+                                        );
+                                      },
+                                      child: Column(
+                                        children: [
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Text(
+                                              widget.user.following.length
+                                                  .toString(),
+                                              style: AppTextStyles.s18(
+                                                color: AppColor.appBlack,
+                                                fontType: FontType.SEMI_BOLD,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 10,
+                                          ),
+                                          Text(
+                                            "Following",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTextStyles.s12(
+                                              color: AppColor.appGrey,
+                                              fontType: FontType.MEDIUM,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("Following",
-                                          style: AppTextStyles.s12(
-                                            color: AppColor.appGrey,
-                                            fontType: FontType.MEDIUM,
-                                          )),
-                                    ],
+                                    ),
                                   ),
-                                )
-                              ],
-                            )
+                                ],
+                              ),
+                            ),
                           ]),
                       const SizedBox(
                         height: 10,

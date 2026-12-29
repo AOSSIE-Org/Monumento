@@ -34,27 +34,27 @@ class _ResetPasswordViewMobileState extends State<ResetPasswordViewMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.white,
-        body: Scaffold(
-          backgroundColor: AppColor.appBackground,
-          body: Form(
-            key: formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(
-                  height: 24,
-                ),
-                Assets.logoAuth.image(height: 105, width: 136),
-                const SizedBox(
-                  height: 24,
-                ),
-                Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 32, vertical: 50),
-                    width: 380,
+      backgroundColor: AppColor.appBackground,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Assets.logoAuth.image(height: 105, width: 136),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 380),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 32, vertical: 32),
                     child: BlocListener<LoginRegisterBloc, LoginRegisterState>(
                       bloc: locator<LoginRegisterBloc>(),
                       listener: (context, state) {
@@ -140,8 +140,9 @@ class _ResetPasswordViewMobileState extends State<ResetPasswordViewMobile> {
                               const SizedBox(
                                 height: 26,
                               ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                              Wrap(
+                                alignment: WrapAlignment.center,
+                                crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
                                     'Don\'t want to reset anymore?',
@@ -176,9 +177,13 @@ class _ResetPasswordViewMobileState extends State<ResetPasswordViewMobile> {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
-        ));
+        ),
+        ),
+      ),
+    );
   }
 }

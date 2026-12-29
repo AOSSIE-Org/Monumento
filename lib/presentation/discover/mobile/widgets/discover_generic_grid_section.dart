@@ -92,17 +92,19 @@ class GenericGridItemWidget<T> extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           // Title
-          Text(
-            getTitle(item),
-            style: TextStyle(
-              fontSize: 12.sp,
-              fontStyle: FontStyle.normal,
-              color: Color(0xff4B5669),
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              getTitle(item),
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontStyle: FontStyle.normal,
+                color: const Color(0xff4B5669),
+                fontWeight: FontWeight.w700,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
             ),
-            maxLines: 2,
-            overflow: TextOverflow.clip,
-            textAlign: TextAlign.center,
           ),
         ],
       ),

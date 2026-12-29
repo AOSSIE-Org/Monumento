@@ -366,7 +366,15 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
               const SizedBox(
                 height: 15,
               ),
-              ImageTile(index: 0, images: images, width: 367, height: 225),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ImageTile(
+                  index: 0,
+                  images: images,
+                  width: double.infinity,
+                  height: 225,
+                ),
+              ),
 
               const SizedBox(
                 height: 10,
@@ -387,8 +395,10 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
               _buildVotingInfo(widget.monument),
               const SizedBox(height: 10),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 16,
+                runSpacing: 12,
                 children: [
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -416,6 +426,7 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                       }
                     },
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Assets.icons.ic3d.svg(
                           width: 24,
@@ -433,9 +444,6 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(
-                    width: 25,
                   ),
                   BlocConsumer<MonumentCheckinBloc, MonumentCheckinState>(
                     bloc: locator<MonumentCheckinBloc>(),
@@ -478,11 +486,13 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                                   "Mark this monument as visited?",
                                   textAlign: TextAlign.center,
                                 ),
-                                content: SizedBox(
-                                  height: 350,
-                                  width: 400,
-                                  child: Column(
-                                    children: [
+                                content: SingleChildScrollView(
+                                  child: ConstrainedBox(
+                                    constraints:
+                                        const BoxConstraints(maxWidth: 400),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
                                       SizedBox(
                                         height: 180,
                                         width: 200,
@@ -550,6 +560,7 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                                       ),
                                     ],
                                   ),
+                                ),
                                 ),
                               );
                             },
@@ -649,8 +660,8 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                       ),
                     );
                   } else if (state is MonumentWikiDetailsRetrieved) {
-                    return SizedBox(
-                      width: 380,
+                    return ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 380),
                       child: Column(
                         children: [
                           // ADD THIS AI CHAT BUTTON HERE - right after the monument info
@@ -843,12 +854,9 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                 },
                 builder: (context, state) {
                   if (state is NearbyPlacesLoading) {
-                    return SizedBox(
-                      width: 1024.w,
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColor.appPrimary,
-                        ),
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColor.appPrimary,
                       ),
                     );
                   }
@@ -928,8 +936,9 @@ class _MonumentDetailsViewMobileState extends State<MonumentDetailsViewMobile> {
                                             FeatureType.values[_selectedPlace])
                                         .map(
                                           (e) => Card(
-                                            child: SizedBox(
-                                              width: 450,
+                                            child: ConstrainedBox(
+                                              constraints: const BoxConstraints(
+                                                  maxWidth: 450),
                                               child: Padding(
                                                 padding:
                                                     const EdgeInsets.all(8.0),

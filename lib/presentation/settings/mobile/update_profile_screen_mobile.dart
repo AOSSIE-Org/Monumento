@@ -54,7 +54,7 @@ class _UpdateProfileScreenMobileState extends State<UpdateProfileScreenMobile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: true,
         appBar: CustomMobileAppBar(
           logoPath: Assets.mobile.logoUpdateProfile.path,
           actions: [
@@ -107,9 +107,9 @@ class _UpdateProfileScreenMobileState extends State<UpdateProfileScreenMobile> {
               bloc: locator<AuthenticationBloc>(),
               builder: (context, authState) {
                 authState as Authenticated;
-                return Padding(
-                    padding: const EdgeInsets.all(30),
-                    child: Column(
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(30),
+                  child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -284,7 +284,8 @@ class _UpdateProfileScreenMobileState extends State<UpdateProfileScreenMobile> {
                           title: "Password",
                         ),
                       ],
-                    ));
+                    ),
+                );
               },
             )));
   }

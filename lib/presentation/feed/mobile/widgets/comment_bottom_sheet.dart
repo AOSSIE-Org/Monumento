@@ -151,7 +151,6 @@ class _CommentScreenState extends State<CommentScreen> {
                                           bottomLeft: Radius.circular(20),
                                         ),
                                       ),
-                                      width: 320,
                                       margin: const EdgeInsets.only(bottom: 12),
                                       padding: const EdgeInsets.all(12),
                                       child: Column(
